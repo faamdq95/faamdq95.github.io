@@ -32,12 +32,42 @@
     header {
       margin-bottom: 24px;
     }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
     h1 {
       font-size: clamp(32px, 5vw, 44px);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin: 0 0 6px;
+      margin: 0;
       color: var(--text);
+    }
+    .send-quest {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(111, 155, 255, 0.14);
+      border: 1.5px solid var(--accent);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .send-quest:hover, .send-quest:focus-visible {
+      background: rgba(111, 155, 255, 0.26);
+      outline: none;
+    }
+    .send-quest:active {
+      transform: scale(0.98);
     }
     .subtitle {
       margin: 0;
@@ -177,7 +207,15 @@
 <body>
   <main>
     <header>
-      <h1>🥽 Juegos VR</h1>
+      <div class="header-top">
+        <h1>🥽 Juegos VR</h1>
+        <a
+          class="send-quest"
+          href="https://www.oculus.com/open_url/?url=https://faamdq95.github.io"
+          target="_blank"
+          rel="noopener"
+        >📲 Enviar a Meta Quest ↗</a>
+      </div>
       <p class="subtitle">Abrí <code>faamdq95.github.io</code> en el navegador del Meta Quest 3 y elegí un juego.</p>
     </header>
 
