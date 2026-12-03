@@ -117,6 +117,43 @@
       color: var(--muted);
       flex: none;
     }
+    details.archive {
+      margin-top: 28px;
+      background: rgba(28, 32, 42, 0.55);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+    }
+    details.archive summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.archive summary::-webkit-details-marker {
+      display: none;
+    }
+    details.archive summary::after {
+      content: "▾";
+      font-size: 20px;
+      transition: transform 0.15s ease;
+    }
+    details.archive[open] summary::after {
+      transform: rotate(180deg);
+    }
+    details.archive[open] summary {
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    details.archive .card {
+      min-height: 78px;
+      padding: 14px 16px;
+    }
     footer {
       margin-top: 32px;
       padding-top: 16px;
@@ -144,7 +181,7 @@
       <p class="subtitle">Abrí <code>faamdq95.github.io</code> en el navegador del Meta Quest 3 y elegí un juego.</p>
     </header>
 
-    <section class="grid" aria-label="Lista de juegos VR">
+    <section class="grid" aria-label="Juegos en desarrollo">
       <a class="card" href="/la-lleca/">
         <span class="icon">🚦</span>
         <span class="info">
@@ -158,14 +195,15 @@
         <span class="arrow">›</span>
       </a>
 
-      <a class="card" href="/garage-vr/">
-        <span class="icon">🔩</span>
+      <a class="card" href="/palomas/">
+        <span class="icon">🕊️</span>
         <span class="info">
           <span class="title-row">
-            <strong>Garage VR</strong>
+            <strong>¡Fuera palomas!</strong>
+            <span class="badge mr">MR</span>
             <span class="badge vr">VR</span>
           </span>
-          <p>Un garage y un auto de los 80: abrí el capó y sacá la tapa de válvulas con la llave de 10, con controles o con las manos.</p>
+          <p>Palomas en realidad mixta que bajan a tu piso con armas y mira, más modo cámara con visión por computadora.</p>
         </span>
         <span class="arrow">›</span>
       </a>
@@ -194,45 +232,49 @@
         </span>
         <span class="arrow">›</span>
       </a>
-
-      <a class="card" href="/palomas/">
-        <span class="icon">🕊️</span>
-        <span class="info">
-          <span class="title-row">
-            <strong>¡Fuera palomas!</strong>
-            <span class="badge mr">MR</span>
-            <span class="badge vr">VR</span>
-          </span>
-          <p>Palomas en realidad mixta que bajan a tu piso con armas y mira, más modo cámara con visión por computadora.</p>
-        </span>
-        <span class="arrow">›</span>
-      </a>
-
-      <a class="card" href="/arrancalo/">
-        <span class="icon">🚗</span>
-        <span class="info">
-          <span class="title-row">
-            <strong>¡Arrancalo!</strong>
-            <span class="badge mr">MR</span>
-            <span class="badge vr">VR</span>
-          </span>
-          <p>Cooperativo de a dos: uno ve el auto roto en el Quest y el otro lee el manual en el celular o la compu.</p>
-        </span>
-        <span class="arrow">›</span>
-      </a>
-
-      <a class="card" href="/sospechoso/">
-        <span class="icon">🔧</span>
-        <span class="info">
-          <span class="title-row">
-            <strong>Sospechoso de Siempre</strong>
-            <span class="badge vr">VR</span>
-          </span>
-          <p>Un taller mecánico 3D en el barrio: averiguás qué se rompió, lo desarmás y lo arreglás. Entrá con el botón 🥽.</p>
-        </span>
-        <span class="arrow">›</span>
-      </a>
     </section>
+
+    <details class="archive">
+      <summary>📦 Otros juegos (archivo / pausa)</summary>
+      <div class="grid">
+        <a class="card" href="/garage-vr/">
+          <span class="icon">🔩</span>
+          <span class="info">
+            <span class="title-row">
+              <strong>Garage VR</strong>
+              <span class="badge vr">VR</span>
+            </span>
+            <p>Un garage y un auto de los 80: abrí el capó y sacá la tapa de válvulas con la llave de 10, con controles o con las manos.</p>
+          </span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a class="card" href="/arrancalo/">
+          <span class="icon">🚗</span>
+          <span class="info">
+            <span class="title-row">
+              <strong>¡Arrancalo!</strong>
+              <span class="badge mr">MR</span>
+              <span class="badge vr">VR</span>
+            </span>
+            <p>Cooperativo de a dos: uno ve el auto roto en el Quest y el otro lee el manual en el celular o la compu.</p>
+          </span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a class="card" href="/sospechoso/">
+          <span class="icon">🔧</span>
+          <span class="info">
+            <span class="title-row">
+              <strong>Sospechoso de Siempre</strong>
+              <span class="badge vr">VR</span>
+            </span>
+            <p>Un taller mecánico 3D en el barrio: averiguás qué se rompió, lo desarmás y lo arreglás. Entrá con el botón 🥽.</p>
+          </span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </details>
 
     <footer>
       <span>WebXR · Meta Quest 3</span>
